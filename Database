@@ -1,1 +1,37 @@
+-- 1. Create the database
+CREATE DATABASE IF NOT EXISTS gym_management;
+USE gym_management;
 
+-- 2. Create the plans table
+CREATE TABLE plans (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    description TEXT,
+    duration_months INT NOT NULL,
+    price DECIMAL(10, 2) NOT NULL
+);
+SELECT * FROM plans;
+-- 3. Create the trainers table
+CREATE TABLE trainers (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    first_name VARCHAR(255) NOT NULL,
+    last_name VARCHAR(255) NOT NULL,
+    specialization VARCHAR(255),
+    phone VARCHAR(255),
+    email VARCHAR(255) UNIQUE
+);
+
+-- 4. Create the members table
+CREATE TABLE members (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    first_name VARCHAR(255) NOT NULL,
+    last_name VARCHAR(255) NOT NULL,
+    email VARCHAR(255) UNIQUE NOT NULL,
+    phone VARCHAR(255),
+    join_date DATE NOT NULL,
+    plan_id BIGINT,
+    trainer_id BIGINT,
+    FOREIGN KEY (plan_id) REFERENCES plans(id) ON DELETE SET NULL,
+    FOREIGN KEY (trainer_id) REFERENCES trainers(id) ON DELETE SET NULL
+);
+show databases;
